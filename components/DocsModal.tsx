@@ -34,7 +34,7 @@ const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
               <strong> 先解构再构建 (Deconstruct-then-Construct)</strong> 的方法。
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><strong>分析阶段：</strong> 系统使用视觉模型 (Gemini 2.5 Flash) 将截图递归分割成 JSON 组件树 (根 -> 布局 -> 组件 -> 原子元素)。</li>
+              <li><strong>分析阶段：</strong> 系统使用视觉模型 (Gemini 2.5 Flash) 将截图递归分割成 JSON 组件树 (根 {'->'} 布局 {'->'} 组件 {'->'} 原子元素)。</li>
               <li><strong>上下文注入：</strong> 树中的每个节点在编写任何代码之前，都会被标注视觉元数据（颜色、对齐方式、用途）。</li>
               <li><strong>生成阶段：</strong> LLM 接收这个 <em>结构化方案</em> (JSON 树) 以及原始图片，从而大幅减少幻觉和布局错误。</li>
             </ul>
@@ -81,7 +81,7 @@ const DocsModal: React.FC<DocsModalProps> = ({ isOpen, onClose }) => {
               </ul>
 
               <p>
-                <strong>建议：</strong> 先从 <strong>独立的 Web/Electron 应用</strong>（如本原型）开始，完善“视觉 -> 树 -> 代码 -> 差异对比”的闭环逻辑。一旦逻辑成熟，再将其移植到 VS Code，建议采用 <strong>Webview Panel</strong>（而非侧边栏）架构，并可能需要后台服务来处理截图对比。
+                <strong>建议：</strong> 先从 <strong>独立的 Web/Electron 应用</strong>（如本原型）开始，完善"视觉 {'->'} 树 {'->'} 代码 {'->'} 差异对比"的闭环逻辑。一旦逻辑成熟，再将其移植到 VS Code，建议采用 <strong>Webview Panel</strong>（而非侧边栏）架构，并可能需要后台服务来处理截图对比。
               </p>
             </div>
           </section>
