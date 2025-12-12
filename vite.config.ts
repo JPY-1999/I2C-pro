@@ -7,14 +7,19 @@ export default defineConfig(({ mode }) => {
     return {
       server: {
         port: 3000,
-        host: '127.0.0.1',
+        host: 'localhost',
+        strictPort: false,
         hmr: {
           host: 'localhost',
           port: 3000,
           protocol: 'ws'
         }
       },
-      plugins: [react()],
+      plugins: [
+        react({
+          jsxRuntime: 'automatic'
+        })
+      ],
       define: {
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
         'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
