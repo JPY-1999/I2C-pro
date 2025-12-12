@@ -1,0 +1,5 @@
+{
+  "name": "DesignCoder Prototype",
+  "description": "基于 DesignCoder 方法论的递归 UI 解构与自纠正代码生成系统。",
+  "requestFramePermissions": []
+}
